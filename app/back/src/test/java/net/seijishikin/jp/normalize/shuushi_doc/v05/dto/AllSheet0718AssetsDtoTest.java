@@ -16,7 +16,7 @@ import net.seijishikin.jp.normalize.common.utils.GetCurrentResourcePath;
 /**
  * AllSheet0718AssetsDto単体テスト
  */
-class AllSheet0718AssetsDtoTest {
+class AllSheet0718AssetsDtoTest { // NOPMD CouplingBetweenObjects
     // CHECKSTYLE:OFF
 
     @Test
