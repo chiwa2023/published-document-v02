@@ -10,7 +10,7 @@ export class ShuushiDocV5KifukinKoujoConstants {
     static readonly NO_SET_TEXT = "";
 
     /** 寄附金(税額)控除 */
-    static readonly ZEIGAKU_KOUJO_TEXT = "寄附金(税額)控除";
+    static readonly ZEIGAKU_KOUJO_TEXT = "必要";
 
     /**
      * 値に該当するラベルを作成する
