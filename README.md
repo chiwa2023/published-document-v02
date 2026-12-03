@@ -3,11 +3,11 @@
 政治資金収支報告書・政党交付金使途報告書　公式XML対応を行う
 
 - 現在対応中なのはV5(2019年-)
-- 他プロジェクトに導入されることが前提のため、Viteライブラリ化がされている
+- 他プロジェクトに導入されることが前提のため、Javaのjar化、Viteライブラリ化がされている
 - back側では公式XML読み取り／書き出しのためのXML構造定義とXMLで使用されている固定値を簡単に利用できる定数として定義を行う。
 - front側では公式XMLで使用されている固定値を簡単に利用できるよう定数化する。定数の内容はback側と同一
 - front側で、表示が簡単にできるよう、XML定義に基づいたdtoの提供をするかは未定
-- 公式XMLについて、値の制限(ex.団体名は60文字以内)が発表された場合は、validationとして制限機能を追加する。
+- 公式XMLについて、値の制限(ex.団体名は60文字以内)が発表された場合は、validationとして値制限機能を追加する。
 
 ## 他プロジェクトへの導入
 
@@ -15,7 +15,7 @@
 
 - 導入先プロジェクト内に、任意のフォルダ(ex./lib)を作成し、このプロジェクトのルートに存在する`seijishikin-jp-normalize-x.y.z.tgz`をコピーする
 - npm install `複写した.tgzの(相対)パス` とするとinstall完了。
-- バージョンアップされ、更新するたびに行う必要がある
+- tgzがバージョンアップされ、更新するたびに行う必要がある
 
 ### back側への導入
 
@@ -29,7 +29,7 @@
         <!--　政治資金関係XML読み書き -->
             <dependency>
                 <groupId>net.seijishikin.jp.normalize.manage.kanrensha.lib</groupId>
-                <version>0.0.1-SNAPSHOT</version>
+                <version>x.y.z-SNAPSHOT</version>
                 <artifactId>published_document</artifactId>
             </dependency>
         ...
@@ -52,7 +52,7 @@
                 </goals>
                 <configuration>
                     <file>
-                    ${basedir}/lib/published_document-x.x.x-SNAPSHOT.jar</file>
+                    ${basedir}/lib/published_document-x.y.z-SNAPSHOT.jar</file>
                     <groupId>
                     net.seijishikin.jp.normalize.manage.kanrensha.lib</groupId>
                     <artifactId>published_document</artifactId>
@@ -67,6 +67,8 @@
 ```
 
 - 起動`mvnw spring-boot:run`すれば展開される
+
+- jarが更新された場合はpom.xmlのバージョン番号を更新(し起動またはinstall)する
 
 ## 開発
 
